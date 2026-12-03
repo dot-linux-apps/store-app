@@ -1,0 +1,5 @@
+foreach(tool screenshot scenario)
+    add_executable(store-${tool} ${tool}.cpp ${PROJECT_SOURCE_DIR}/src/storewindow.cpp ${PROJECT_SOURCE_DIR}/src/views.cpp)
+    target_include_directories(store-${tool} PRIVATE ${PROJECT_SOURCE_DIR}/src)
+    target_link_libraries(store-${tool} PRIVATE Dot::Toolkit Dot::StoreClient)
+endforeach()

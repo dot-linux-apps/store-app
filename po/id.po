@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dot-store\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
+"POT-Creation-Date: 2026-12-03 01:23+0000\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/storewindow.cpp
+msgid "Search"
+msgstr "Cari"
+
+#: src/storewindow.cpp
+msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Dot; they install, update and go away here. Dot itself updates in Settings."
+msgstr "Tanpa akun. Aplikasi berasal dari Arch Linux dan dari pengembangnya sendiri, dipilih oleh Dot; dipasang, diperbarui, dan dihapus di sini. Dot sendiri diperbarui di Pengaturan."
+
+#: src/storewindow.cpp dot-store.desktop
+msgid "Store"
+msgstr "Store"
+
+#: src/storewindow.cpp
+msgid "This needs a newer system first. Update Dot in Settings > Software Update, then come back."
+msgstr "Ini membutuhkan sistem yang lebih baru. Perbarui Dot di Pengaturan > Pembaruan Perangkat Lunak, lalu kembali ke sini."
+
+#: src/storewindow.cpp
+msgid "It did not work."
+msgstr "Tidak berhasil."
+
+#: src/storewindow.cpp
+msgid "Discover"
+msgstr "Jelajahi"
+
+#: src/storewindow.cpp
+msgid "Updates"
+msgstr "Pembaruan"
+
+#: src/storewindow.cpp
+msgid "Installed"
+msgstr "Terpasang"
+
+#: src/storewindow.cpp
+msgid "Loading the store"
+msgstr "Memuat store"
+
+#: src/storewindow.cpp
+msgid "The list of applications is being downloaded."
+msgstr "Daftar aplikasi sedang diunduh."
+
+#: src/storewindow.cpp
+msgid "The store cannot be reached"
+msgstr "Store tidak dapat dijangkau"
+
+#: src/storewindow.cpp
+msgid "Check the connection to the internet, then try again."
+msgstr "Periksa koneksi internet, lalu coba lagi."
+
+#: src/storewindow.cpp
+msgid "Try Again"
+msgstr "Coba Lagi"
+
+#: src/storewindow.cpp
+msgid "Nothing here yet."
+msgstr "Belum ada apa-apa di sini."
+
+#: src/storewindow.cpp
+msgid "Results"
+msgstr "Hasil"
+
+#: src/storewindow.cpp
+msgid "No application matches. Only applications Dot has chosen are in the store."
+msgstr "Tidak ada aplikasi yang cocok. Store hanya berisi aplikasi yang dipilih Dot."
+
+#: src/storewindow.cpp
+msgid "Not in the store"
+msgstr "Tidak ada di store"
+
+#: src/storewindow.cpp
+msgid "This application is no longer in the catalogue."
+msgstr "Aplikasi ini tidak lagi ada di katalog."
+
+#: src/storewindow.cpp
+msgid "Chosen by Dot"
+msgstr "Dipilih oleh Dot"
+
+#: src/storewindow.cpp
+msgid "Details"
+msgstr "Detail"
+
+#: src/storewindow.cpp
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+#: src/storewindow.cpp
+msgid "Check Now"
+msgstr "Periksa Sekarang"
+
+#: src/storewindow.cpp
+msgid "Updates of the applications installed from the store. Dot itself updates in Settings > Software Update."
+msgstr "Pembaruan aplikasi yang dipasang dari store. Dot sendiri diperbarui di Pengaturan > Pembaruan Perangkat Lunak."
+
+#: src/storewindow.cpp
+msgid "Looking for updates…"
+msgstr "Mencari pembaruan…"
+
+#: src/storewindow.cpp
+msgid "Every application from the store is up to date."
+msgstr "Semua aplikasi dari store sudah terbaru."
+
+#: src/storewindow.cpp
+msgid "Version"
+msgstr "Versi"
+
+#: src/storewindow.cpp
+msgid "Waits for a system update"
+msgstr "Menunggu pembaruan sistem"
+
+#: src/storewindow.cpp
+msgid "Open Software Update"
+msgstr "Buka Pembaruan Perangkat Lunak"
+
+#: src/storewindow.cpp
+msgid "Loading…"
+msgstr "Memuat…"
+
+#: src/storewindow.cpp
+msgid "Nothing installed from the store yet."
+msgstr "Belum ada yang dipasang dari store."
+
+#: src/storewindow.cpp
+msgid "Back"
+msgstr "Kembali"
+
+#: src/storewindow.cpp
+msgid "Remove"
+msgstr "Hapus"
+
+#: src/storewindow.cpp
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/storewindow.cpp
+msgid "About"
+msgstr "Tentang"
+
+#: src/storewindow.cpp
+msgid "Information"
+msgstr "Informasi"
+
+#: src/storewindow.cpp
+msgid "Source"
+msgstr "Sumber"
+
+#: src/storewindow.cpp
+msgid "Its developer, signed and checked by Dot"
+msgstr "Pengembangnya, ditandatangani dan diperiksa Dot"
+
+#: src/storewindow.cpp
+msgid "Arch Linux"
+msgstr "Arch Linux"
+
+#: src/storewindow.cpp
+msgid "Package"
+msgstr "Paket"
+
+#: src/storewindow.cpp
+msgid "Update"
+msgstr "Perbarui"
+
+#: src/storewindow.cpp
+msgid "Licence"
+msgstr "Lisensi"
+
+#: src/storewindow.cpp
+msgid "Proprietary"
+msgstr "Proprietary"
+
+#: src/storewindow.cpp
+msgid "Here, in the store, one application at a time"
+msgstr "Di sini, di store, satu aplikasi setiap kali"
+
+#: src/storewindow.cpp
+msgid "Website"
+msgstr "Situs web"
+
+#: src/storewindow.cpp
+msgid "Installing…"
+msgstr "Memasang…"
+
+#: src/storewindow.cpp
+msgid "Updating…"
+msgstr "Memperbarui…"
+
+#: src/storewindow.cpp
+msgid "Removing…"
+msgstr "Menghapus…"
+
+#: src/storewindow.cpp
+msgid "Get"
+msgstr "Dapatkan"
+
+#: src/storewindow.cpp
+msgid "Waits for System"
+msgstr "Menunggu Sistem"
+
+#: src/storewindow.cpp
+msgid "Open"
+msgstr "Buka"
+
+#: src/storewindow.cpp
+msgid "Downloading"
+msgstr "Mengunduh"
+
+#: src/storewindow.cpp
+msgid "Installing"
+msgstr "Memasang"
+
+#: src/storewindow.cpp
+msgid "This application has no window to open; it runs in a terminal."
+msgstr "Aplikasi ini tidak punya jendela; aplikasi ini berjalan di terminal."
+
+#: dot-store.desktop
+msgid "Find and install applications"
+msgstr "Cari dan pasang aplikasi"
+
+#: dot-store.desktop
+msgid "Apps;Install;Software;Store;"
+msgstr "Aplikasi;Pasang;Perangkat Lunak;Store;"
