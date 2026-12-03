@@ -56,8 +56,9 @@ public:
     Root()
     {
         header = addChild<WindowHeader>(kHeaderHeight);
-        sidebar = addChild<Card>(ColorRecipe(ColorId::SecondBackground), 0);
-        sidebar->setMargins({14, 10, 14, 16});
+        // The sidebar runs under the header, which keeps the window buttons over it.
+        sidebar = addChild<Card>(ColorRecipe(ColorId::Background), 0);
+        sidebar->setMargins({14, kHeaderHeight + 4, 14, 16});
         sidebar->setSpacing(10);
         search = sidebar->addChild<SearchField>(tr("Search"));
         search->setLayoutHints({.fillWidth = true});
@@ -70,6 +71,7 @@ public:
                                       "itself updates in Settings."),
                           11.5, 400, secondaryText(), true);
         scroll = addChild<ScrollView>();
+        raiseChild(header);
         scroll->setScrollDirections(false, true);
     }
 
@@ -86,7 +88,7 @@ protected:
         const double width = geometry().width;
         const double height = geometry().height;
         header->setGeometry({0, 0, width, kHeaderHeight});
-        sidebar->setGeometry({0, kHeaderHeight, kSidebarWidth, std::max(0.0, height - kHeaderHeight)});
+        sidebar->setGeometry({0, 0, kSidebarWidth, height});
         scroll->setGeometry({kSidebarWidth, kHeaderHeight, std::max(0.0, width - kSidebarWidth),
                              std::max(0.0, height - kHeaderHeight)});
     }
@@ -98,7 +100,7 @@ StoreWindow::StoreWindow()
     m_window.setTitle(tr("Store"));
     m_window.resize({1120, 760});
     m_window.setMinimumSize({760, 520});
-    m_window.setBackgroundColor(ColorRecipe(ColorId::Background));
+    m_window.setBackgroundColor(ColorRecipe(ColorId::SecondBackground));
     auto root = std::make_unique<Root>();
     m_root = root.get();
     m_window.setContentView(std::move(root));
@@ -414,7 +416,7 @@ void StoreWindow::buildUpdates(Column* page)
     }
     bool waiting = false;
     for (const dot::store::AppUpdate& update : m_apps.updates()) {
-        auto* card = page->addChild<Card>(ColorRecipe(ColorId::SecondBackground), 12);
+        auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 12);
         card->setLayoutHints({.fillWidth = true});
         card->setMargins({16, 12, 16, 12});
         Row* row = card->addChild<Row>();
@@ -453,7 +455,7 @@ void StoreWindow::buildInstalled(Column* page)
         return;
     }
     for (const dot::store::InstalledApp& installed : m_apps.installed()) {
-        auto* card = page->addChild<Card>(ColorRecipe(ColorId::SecondBackground), 12);
+        auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 12);
         card->setLayoutHints({.fillWidth = true});
         card->setMargins({16, 12, 16, 12});
         Row* row = card->addChild<Row>();
@@ -511,7 +513,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
     }
 
     if (m_messagePackage == app.package && !m_message.empty()) {
-        auto* card = page->addChild<Card>(ColorRecipe(ColorId::SecondBackground), 10);
+        auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 10);
         card->setLayoutHints({.fillWidth = true});
         card->setMargins({16, 12, 16, 12});
         addLabel(card, m_message, 13.5, 500, std::nullopt, true);
