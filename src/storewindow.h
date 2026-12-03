@@ -63,6 +63,8 @@ private:
 
     void show(const Page& page, bool remember = true);
     void back();
+    void forward();
+    void updateNavigation();
     void rebuild();
     void buildSidebar();
     void markSidebar();
@@ -96,6 +98,7 @@ private:
 
     Page m_page;
     std::vector<Page> m_history;
+    std::vector<Page> m_forwardHistory;
     std::string m_pendingApp;
     std::vector<std::string> m_watched;
     // The outcome of the last transaction, shown on its application's page.

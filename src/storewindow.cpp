@@ -14,7 +14,11 @@
 #include "base/paths.h"
 #include "base/process.h"
 #include "ui/button.h"
+#include "ui/event.h"
+#include "ui/header_button.h"
 #include "ui/image_view.h"
+#include "ui/keys.h"
+#include "ui/navigation_buttons.h"
 #include "ui/color_id.h"
 #include "ui/color_provider.h"
 #include "ui/layout.h"
@@ -23,6 +27,7 @@
 #include "ui/scroll_view.h"
 #include "ui/search_field.h"
 #include "ui/theme.h"
+#include "ui/window_controls.h"
 #include "ui/window_header.h"
 #include "views.h"
 
@@ -50,12 +55,40 @@ static void later(std::function<void()> task)
         task();
 }
 
+// Back and forward in the header, at the content's start and on the window buttons' line,
+// as in Settings.
+class HeaderBar : public View
+{
+public:
+    HeaderBar()
+    {
+        navigation = addChild<NavigationButtons>();
+        navigation->back()->setName("store:back");
+        navigation->forward()->setName("store:forward");
+    }
+
+    NavigationButtons* navigation;
+
+protected:
+    void layout() override
+    {
+        const SizeF plate = navigation->sizeHint();
+        const auto* header = static_cast<const WindowHeader*>(parent());
+        const double top = std::round(header->buttonsTop() - (plate.height - window_controls::kButton) / 2);
+        navigation->setGeometry({kSidebarWidth + top, top, plate.width, plate.height});
+    }
+};
+
 class StoreWindow::Root : public View
 {
 public:
     Root()
     {
         header = addChild<WindowHeader>(kHeaderHeight);
+        header->setContentUnderButtons(true);
+        auto content = std::make_unique<HeaderBar>();
+        bar = content.get();
+        header->setContentView(std::move(content));
         // The sidebar runs under the header, which keeps the window buttons over it.
         sidebar = addChild<Card>(ColorRecipe(ColorId::Background), 0);
         sidebar->setMargins({14, kHeaderHeight + 4, 14, 16});
@@ -76,6 +109,7 @@ public:
     }
 
     WindowHeader* header;
+    HeaderBar* bar;
     Card* sidebar;
     SearchField* search;
     Column* navigation;
@@ -104,6 +138,12 @@ StoreWindow::StoreWindow()
     auto root = std::make_unique<Root>();
     m_root = root.get();
     m_window.setContentView(std::move(root));
+
+    m_root->bar->navigation->back()->onClicked = [this] { later([this] { back(); }); };
+    m_root->bar->navigation->forward()->onClicked = [this] { later([this] { forward(); }); };
+    m_window.addShortcut(AltModifier, key::Left, [this] { later([this] { back(); }); });
+    m_window.addShortcut(AltModifier, key::Right, [this] { later([this] { forward(); }); });
+    updateNavigation();
 
     m_root->search->onTextChanged = [this] {
         const std::string query = m_root->search->text();
@@ -214,8 +254,11 @@ const App* StoreWindow::appOfPackage(const std::string& package) const
 
 void StoreWindow::show(const Page& page, bool remember)
 {
-    if (remember && !(page == m_page) && m_page.kind != Page::Search)
-        m_history.push_back(m_page);
+    if (remember && !(page == m_page)) {
+        if (m_page.kind != Page::Search)
+            m_history.push_back(m_page);
+        m_forwardHistory.clear();
+    }
     if (m_history.size() > 50)
         m_history.erase(m_history.begin());
     m_page = page;
@@ -225,17 +268,34 @@ void StoreWindow::show(const Page& page, bool remember)
         m_message.clear();
     markSidebar();
     rebuild();
+    updateNavigation();
 }
 
 void StoreWindow::back()
 {
-    if (m_history.empty()) {
-        show({}, false);
+    if (m_history.empty())
         return;
-    }
     const Page previous = m_history.back();
     m_history.pop_back();
+    if (m_page.kind != Page::Search)
+        m_forwardHistory.push_back(m_page);
     show(previous, false);
+}
+
+void StoreWindow::forward()
+{
+    if (m_forwardHistory.empty())
+        return;
+    const Page next = m_forwardHistory.back();
+    m_forwardHistory.pop_back();
+    m_history.push_back(m_page);
+    show(next, false);
+}
+
+void StoreWindow::updateNavigation()
+{
+    m_root->bar->navigation->back()->setEnabled(!m_history.empty());
+    m_root->bar->navigation->forward()->setEnabled(!m_forwardHistory.empty());
 }
 
 void StoreWindow::buildSidebar()
@@ -507,9 +567,6 @@ void StoreWindow::buildInstalled(Column* page)
 
 void StoreWindow::buildApp(Column* page, const App& app)
 {
-    auto* backButton = page->addChild<Button>(std::string("‹ ") + tr("Back"));
-    backButton->onClicked = [this] { later([this] { back(); }); };
-
     Row* header = page->addChild<Row>();
     header->setSpacing(24);
     header->setLayoutHints({.fillWidth = true});
