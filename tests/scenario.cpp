@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <string>
 
+#include "base/i18n.h"
 #include "storewindow.h"
 #include "ui/application.h"
 #include "ui/image.h"
@@ -28,6 +29,7 @@ int main(int argc, char** argv)
     }
     const std::string package = argv[2];
     ui::Application application(argc, argv, ui::Application::Platform::Headless);
+    i18n::setDomain("dot-store");
     ui::Theme::setCurrent(ui::Theme::light());
     ::store::StoreWindow window;
     window.window().setScale(1.5);

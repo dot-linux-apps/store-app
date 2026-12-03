@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <string>
 
+#include "base/i18n.h"
 #include "storewindow.h"
 #include "ui/application.h"
 #include "ui/image.h"
@@ -25,6 +26,7 @@ int main(int argc, char** argv)
         return 2;
     }
     ui::Application application(argc, argv, ui::Application::Platform::Headless);
+    i18n::setDomain("dot-store");
     const char* dark = std::getenv("STORE_DARK");
     ui::Theme::setCurrent(dark && *dark ? ui::Theme::dark() : ui::Theme::light());
     ::store::StoreWindow window;
