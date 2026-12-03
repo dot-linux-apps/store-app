@@ -68,6 +68,19 @@ int main(int argc, char** argv)
              [&] { return enabled("store:action") && driver.text("store:action") == "Get"
                           && driver.findAll<ui::View>("store:remove").empty(); }, 120s));
     step("the package is gone", !installed());
+
+    // Again, removed from the Installed page this time.
+    driver.click("store:action");
+    step("installed again", ui::TestDriver::waitFor(
+             [&] { return enabled("store:action") && driver.text("store:action") == "Open"; }, 180s) && installed());
+    const std::string removeRow = "store:remove:" + package;
+    driver.click("store:installed");
+    step("the Installed page offers Remove", ui::TestDriver::waitFor([&] { return enabled(removeRow.c_str()); }, 10s));
+    window.window().grab().savePng(std::string(argv[3]) + "-installed-page.png");
+    driver.click(removeRow);
+    step("its row went", ui::TestDriver::waitFor(
+             [&] { return driver.findAll<ui::View>(removeRow).empty(); }, 120s));
+    step("the package is gone again", !installed());
     std::printf("%s\n", failures ? "FAILED" : "OK");
     return failures ? 1 : 0;
 }

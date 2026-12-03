@@ -164,7 +164,7 @@ StoreWindow::StoreWindow()
             m_message.clear();
             break;
         }
-        if (m_page.kind == Page::App)
+        if (m_page.kind == Page::App || m_page.kind == Page::Installed)
             rebuild();
     }));
 
@@ -254,6 +254,8 @@ void StoreWindow::buildSidebar()
         Label* name = addLabel(row, label, 13.5, 500);
         name->setLayoutHints({.fillWidth = true});
         row->onClicked = [this, page] { later([this, page] { show(page); }); };
+        if (page.kind == Page::Installed)
+            row->setName("store:installed");
         m_navigation.push_back({page, row});
         return row;
     };
@@ -492,6 +494,14 @@ void StoreWindow::buildInstalled(Column* page)
             auto* details = row->addChild<Button>(tr("Details"));
             details->onClicked = [this, id] { later([this, id] { show({Page::App, id}); }); };
         }
+        // Also for an application the catalogue does not list (taken over from the user).
+        const std::string package = installed.package;
+        auto* remove = row->addChild<Button>(tr("Remove"));
+        remove->setName("store:remove:" + package);
+        remove->onClicked = [this, package] { later([this, package] { m_apps.remove(package); }); };
+        m_actions.push_back({package, remove, nullptr, nullptr, false});
+        if (m_messagePackage == package && !m_message.empty())
+            addLabel(card, m_message, 13, 500, std::nullopt, true);
     }
 }
 
