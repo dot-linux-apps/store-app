@@ -1,8 +1,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dot-store\n"
-"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
-"POT-Creation-Date: 2026-12-03 01:23+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux-apps\n"
+"POT-Creation-Date: 2026-12-03 02:13+0000\n"
+"PO-Revision-Date: 2026-12-03 02:15+0000\n"
+"Last-Translator: Dot\n"
+"Language-Team: Indonesian\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -140,6 +143,18 @@ msgstr "Hapus"
 #: src/storewindow.cpp
 msgid "Cancel"
 msgstr "Batal"
+
+#: src/storewindow.cpp
+msgid "Installed on this computer outside the store. Let the store manage it to update and remove it here; nothing is downloaded again."
+msgstr "Sudah terpasang di komputer ini di luar store. Biarkan store mengelolanya agar bisa diperbarui dan dihapus di sini; tidak ada yang diunduh ulang."
+
+#: src/storewindow.cpp
+msgid "Manage in Store"
+msgstr "Kelola di Store"
+
+#: src/storewindow.cpp
+msgid "Part of Dot. It updates with the system in Settings > Software Update."
+msgstr "Bagian dari Dot. Diperbarui bersama sistem di Pengaturan > Pembaruan Perangkat Lunak."
 
 #: src/storewindow.cpp
 msgid "About"

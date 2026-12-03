@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dot-store\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
-"POT-Creation-Date: 2026-12-03 01:23+0000\n"
+"POT-Creation-Date: 2026-12-03 02:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -142,6 +142,18 @@ msgstr ""
 
 #: src/storewindow.cpp
 msgid "Cancel"
+msgstr ""
+
+#: src/storewindow.cpp
+msgid "Installed on this computer outside the store. Let the store manage it to update and remove it here; nothing is downloaded again."
+msgstr ""
+
+#: src/storewindow.cpp
+msgid "Manage in Store"
+msgstr ""
+
+#: src/storewindow.cpp
+msgid "Part of Dot. It updates with the system in Settings > Software Update."
 msgstr ""
 
 #: src/storewindow.cpp

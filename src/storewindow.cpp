@@ -114,6 +114,7 @@ StoreWindow::StoreWindow()
     };
 
     m_subscriptions.push_back(m_source.changed.connect([this] {
+        watchCatalogue();
         buildSidebar();
         if (!m_pendingApp.empty() && m_source.catalog() && m_source.catalog()->find(m_pendingApp)) {
             show({Page::App, std::exchange(m_pendingApp, {})});
@@ -168,10 +169,27 @@ StoreWindow::StoreWindow()
     }));
 
     m_source.loadCached();
+    watchCatalogue();
     buildSidebar();
     rebuild();
     m_source.refresh();
     m_apps.load(false);
+}
+
+// The catalogue's packages are what the store asks dot-update about, so that an application
+// installed some other way shows as installed too.
+void StoreWindow::watchCatalogue()
+{
+    if (!m_source.catalog())
+        return;
+    std::vector<std::string> packages;
+    for (const App& app : m_source.catalog()->apps())
+        packages.push_back(app.package);
+    const bool changed = packages != m_watched;
+    m_watched = packages;
+    m_apps.setWatched(std::move(packages));
+    if (changed && m_apps.isLoaded() && !m_apps.isLoading() && !m_apps.isBusy())
+        m_apps.load(false);
 }
 
 StoreWindow::~StoreWindow() = default;
@@ -512,6 +530,27 @@ void StoreWindow::buildApp(Column* page, const App& app)
         cancel->onClicked = [this] { m_apps.cancel(); };
     }
 
+    if (const dot::store::Presence* presence = m_apps.presenceOf(app.package);
+        presence && presence->origin != dot::store::Presence::Origin::Store) {
+        auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 10);
+        card->setLayoutHints({.fillWidth = true});
+        card->setMargins({16, 12, 16, 12});
+        card->setSpacing(10);
+        if (presence->origin == dot::store::Presence::Origin::User) {
+            addLabel(card, tr("Installed on this computer outside the store. Let the store manage it to "
+                              "update and remove it here; nothing is downloaded again."),
+                     13.5, 400, std::nullopt, true);
+            auto* manage = card->addChild<Button>(tr("Manage in Store"));
+            manage->setName("store:adopt");
+            const std::string package = app.package;
+            manage->onClicked = [this, package] { later([this, package] { m_apps.install(package); }); };
+            m_actions.push_back({package, manage, nullptr, nullptr, false});
+        } else {
+            addLabel(card, tr("Part of Dot. It updates with the system in Settings > Software Update."), 13.5, 400,
+                     std::nullopt, true);
+        }
+    }
+
     if (m_messagePackage == app.package && !m_message.empty()) {
         auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 10);
         card->setLayoutHints({.fillWidth = true});
@@ -578,9 +617,8 @@ void StoreWindow::buildApp(Column* page, const App& app)
     fact(tr("Source"), app.repo == "dot-apps" ? std::string(tr("Its developer, signed and checked by Dot"))
                                               : std::string(tr("Arch Linux")) + " (" + app.repo + ")");
     fact(tr("Package"), app.package);
-    for (const auto& installed : m_apps.installed())
-        if (installed.package == app.package)
-            fact(tr("Installed"), installed.version);
+    if (const dot::store::Presence* presence = m_apps.presenceOf(app.package))
+        fact(tr("Installed"), presence->version);
     if (const auto* update = m_apps.updateOf(app.package))
         fact(tr("Update"), update->version);
     fact(tr("Licence"), app.proprietary ? app.licence + " · " + tr("Proprietary") : app.licence);
@@ -661,7 +699,7 @@ void StoreWindow::refreshActions()
         } else if (update) {
             label = tr("Waits for System");
             enabled = false;
-        } else if (m_apps.isInstalled(action.package)) {
+        } else if (m_apps.isInstalled(action.package) || m_apps.presenceOf(action.package)) {
             label = tr("Open");
             enabled = true;
         } else {
@@ -700,7 +738,7 @@ void StoreWindow::act(const App& app)
             m_apps.update(app.package);
         return;
     }
-    if (m_apps.isInstalled(app.package))
+    if (m_apps.isInstalled(app.package) || m_apps.presenceOf(app.package))
         open(app);
     else
         m_apps.install(app.package);

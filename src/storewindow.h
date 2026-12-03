@@ -68,6 +68,7 @@ private:
     void markSidebar();
     void refreshActions();
     void updateBadge();
+    void watchCatalogue();
 
     void buildDiscover(dot::ui::Column* page);
     void buildList(dot::ui::Column* page, const std::string& title, const std::vector<const dot::store::App*>& apps,
@@ -96,6 +97,7 @@ private:
     Page m_page;
     std::vector<Page> m_history;
     std::string m_pendingApp;
+    std::vector<std::string> m_watched;
     // The outcome of the last transaction, shown on its application's page.
     std::string m_messagePackage;
     std::string m_message;
